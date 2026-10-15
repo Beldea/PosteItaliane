@@ -1,0 +1,37 @@
+public class Nodo<T> {
+    private T peso;
+    private Nodo<T> next;
+    private Nodo<T> prev;
+
+    public Nodo(T peso) {
+        this.peso = peso;
+        this.next = null;
+        this.prev = null;
+    }
+
+    public T getPeso() {
+        return peso;
+    }
+
+    public void setPeso(T peso) {
+        this.peso = peso;
+    }
+
+    public Nodo<T> getNext() {
+        return next;
+    }
+
+    public void setNext(Nodo<T> next) {
+        this.next = next;
+    }
+
+    public void setPrev(Nodo<T> prev) {
+        this.prev = prev;
+    }
+
+    public Nodo<T> getPrev() {
+        return prev;
+    }
+    
+
+}

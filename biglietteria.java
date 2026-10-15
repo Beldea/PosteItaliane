@@ -1,0 +1,57 @@
+import java.util.Random;
+
+public class biglietteria extends Thread {
+    private Random random = new Random();
+
+    public void creaCliente(Queue queue) {
+        int tempo;
+        int tipo;
+            tipo = random.nextInt(3); 
+            tempo = random.nextInt(2000) + 3000;
+            try {
+            Thread.currentThread().sleep(tempo);
+        } catch (InterruptedException ex) {
+            System.out.println("Thread interrotto: " + ex.getMessage());
+        }
+            switch (tipo) {
+                case 0:
+                    pacco pacco = new pacco((random.nextInt(100) + 50), (random.nextInt(25) + 5));
+                    Nodo nodoPacco = new Nodo<>(pacco.getPeso());
+                    queue.enqueue(nodoPacco);
+                    System.out.println("Pacco creato: " + pacco.getPeso());
+                    break;
+                case 1:
+                    pagamento pagamento = new pagamento("Mittente", "Destinatario", (random.nextInt(1000) + 1));
+                    Nodo nodoPagamento = new Nodo<>(pagamento.getPeso());
+                    queue.enqueue(nodoPagamento);
+                    System.out.println("Pagamento creato: " + pagamento.getPeso());
+                    break;
+                case 2:
+                    finanziamento finanziamento = new finanziamento((random.nextInt(49000) + 1000), (random.nextInt(8) + 4));
+                    Nodo nodofinanziamento = new Nodo<>(finanziamento.getPeso());
+                    queue.enqueue(nodofinanziamento);
+                    System.out.println("Finanziamento creato: " + finanziamento.getPeso());
+                    break;
+            }
+                System.out.println(queue.toString());
+    }
+
+    @Override
+    public void run() {
+        Queue queue = new Queue();
+        int j = 1;
+        for(int i = 0; i < 100; i++){
+        creaCliente(queue);
+        if( i % j + 1 == 0) {
+            try {
+            Thread.currentThread().sleep(10000);
+        } catch (InterruptedException ex) {
+            System.out.println("Thread interrotto: " + ex.getMessage());
+        }
+        j++;
+        }
+        }
+        
+    }
+}
+
