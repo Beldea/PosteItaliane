@@ -33,52 +33,52 @@ public class Queue<T> {
     }
     
     public void enqueue(Nodo<T> Nodo) {
-        Nodo<T> nuovo = new Nodo<T>(Nodo.getPeso()); 
+        Nodo<T> nuovo = new Nodo<T>(Nodo.getPeso());
 
         if (tail == null) {
-            // se la lista è vuota il nuovo elemento è sia head che tail
             head = nuovo;
             tail = nuovo;
-            return;
-        }
-
-        nuovo.setPrev(tail);   // nuovo punta indietro alla vecchia tail
-        tail.setNext(nuovo);   // la vecchia tail punta avanti a nuovo
-        tail = nuovo;          // nuovo diventa la tail
-        
-    }
-
-    public T deQueue(int peso) {
-        try {
-            Thread.currentThread().sleep(peso);
-        } catch (InterruptedException ex) {
-            System.out.println("Thread interrotto: " + ex.getMessage());
-        }
-            if (head == null) {
-            System.out.println("La lista è vuota");
-            return null;
-        }
-
-        T value = head.getPeso();
-        head = head.getNext();
-
-        if (head == null) {
-            // era l'unico elemento
-            tail = null;
         } else {
-            head.setPrev(null);
+            nuovo.setPrev(tail);
+            tail.setNext(nuovo);
+            tail = nuovo;
         }
-        System.out.println("Cliente: " + value + " servito");
-        return value;
-        
-
     }
+
+    public T deQueue() {
+    if (head == null) {
+        return null;
+    }
+
+    T value = head.getPeso();
+    int peso = (Integer) value;
+
+    head = head.getNext();
+
+    if (head == null) {
+        tail = null;
+    } else {
+        head.setPrev(null);
+    }
+
+    try {
+        Thread.sleep(peso);
+    } catch (InterruptedException ex) {
+        Thread.currentThread().interrupt();
+        return null;
+    }
+
+    System.out.println("Cliente: " + value + " servito");
+    System.out.println("Clienti rimasti in coda: " + this.toString());
+
+    return value;
+}
     @Override 
     public String toString() {
         String result = "";
         Nodo<T> current = head;
         while (current != null) {
-            result += current.getPeso() + " ";
+            result += current.getPeso() + ", ";
             current = current.getNext();
         }
         return result;

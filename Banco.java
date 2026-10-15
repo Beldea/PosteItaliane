@@ -1,19 +1,22 @@
 public class Banco extends Thread {
-    private Biglietteria biglietteriaThread;
+    private Queue biglietteriaQueue;
 
-    public Banco(Biglietteria biglietteriaThread, Queue queue) {
-        this.biglietteriaThread = biglietteriaThread;
-        queue.deQueue(queue.getPeso());
+    public Banco(Queue queue) {
+        this.biglietteriaQueue = queue;
     }
 
     @Override
     public void run() {
-        try {
-            biglietteriaThread.join();
-        } catch (InterruptedException e) {
-            System.out.println("Thread interrotto: " + e.getMessage());
+        while (true) {
+            Object cliente = biglietteriaQueue.deQueue();
+            if (cliente == null) {
+                try {
+                    Thread.sleep(100);
+                } catch (InterruptedException ex) {
+                    Thread.currentThread().interrupt();
+                    return;
+                }
+            }
         }
-        System.out.println("Banco chiuso.");
     }
-    
 }
