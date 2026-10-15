@@ -2,11 +2,13 @@ public class Nodo<T> {
     private T peso;
     private Nodo<T> next;
     private Nodo<T> prev;
+    private long timestamp;
 
     public Nodo(T peso) {
         this.peso = peso;
         this.next = null;
         this.prev = null;
+        this.timestamp = 0;
     }
 
     public T getPeso() {
@@ -33,5 +35,12 @@ public class Nodo<T> {
         return prev;
     }
     
+    public long getTimestamp() {
+        return timestamp;
+    }
+
+    public void setTimestamp(long timestamp) {
+        this.timestamp = timestamp;
+    }
 
 }

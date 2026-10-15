@@ -3,6 +3,7 @@ public class Queue<T> {
     private Nodo<T> head;
     private Nodo<T> tail;
     private int peso;
+
     public Queue() {
         head = null;
         tail = null;
@@ -46,6 +47,7 @@ public class Queue<T> {
     }
 
     public T deQueue() {
+
     if (head == null) {
         return null;
     }
@@ -70,6 +72,7 @@ public class Queue<T> {
 
     System.out.println("Cliente: " + value + " servito");
     System.out.println("Clienti rimasti in coda: " + this.toString());
+
 
     return value;
 }
