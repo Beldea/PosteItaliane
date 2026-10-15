@@ -1,4 +1,4 @@
-public class Queue<T> extends Thread {
+public class Queue<T> {
     
     private Nodo<T> head;
     private Nodo<T> tail;
@@ -8,7 +8,21 @@ public class Queue<T> extends Thread {
         tail = null;
         peso = 0;
     }
+    public Nodo<T> getHead() {
+        return head;
+    }
 
+    public void setHead(Nodo<T> head) {
+        this.head = head;
+    }
+
+    public Nodo<T> getTail() {
+        return tail;
+    }
+
+    public void setTail(Nodo<T> tail) {
+        this.tail = tail;
+    }
 
     public int getPeso() {
         return peso;
@@ -54,7 +68,7 @@ public class Queue<T> extends Thread {
         } else {
             head.setPrev(null);
         }
-
+        System.out.println("Cliente: " + value + " servito");
         return value;
         
 

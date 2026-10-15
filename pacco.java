@@ -1,4 +1,4 @@
-public class pacco {
+public class Pacco {
     private String nomePacco;
     private String mittente;
     private String destinatario;
@@ -6,7 +6,7 @@ public class pacco {
     private int pesoPacco;
     private int peso;
 
-    public pacco(int distanza, int pesoPacco) {
+    public Pacco(int distanza, int pesoPacco) {
         this.destinatario = destinatario;
         this.distanza = distanza;
         this.mittente = mittente;

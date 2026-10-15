@@ -1,10 +1,10 @@
-public class pagamento {
+public class Pagamento {
     private String mittente;
     private String destinatario;
     private int importo;
     private int peso;
 
-    public pagamento(String mittente, String destinatario, int importo) {
+    public Pagamento(String mittente, String destinatario, int importo) {
         this.mittente = mittente;
         this.destinatario = destinatario;
         this.importo = importo;

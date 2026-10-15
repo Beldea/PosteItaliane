@@ -1,8 +1,11 @@
 import java.util.Random;
 
-public class biglietteria extends Thread {
+public class Biglietteria extends Thread {
     private Random random = new Random();
 
+    public Biglietteria(Queue queue) {
+        
+    }
     public void creaCliente(Queue queue) {
         int tempo;
         int tipo;
@@ -15,13 +18,13 @@ public class biglietteria extends Thread {
         }
             switch (tipo) {
                 case 0:
-                    pacco pacco = new pacco((random.nextInt(100) + 50), (random.nextInt(25) + 5));
+                    Pacco pacco = new Pacco((random.nextInt(100) + 50), (random.nextInt(25) + 5));
                     Nodo nodoPacco = new Nodo<>(pacco.getPeso());
                     queue.enqueue(nodoPacco);
                     System.out.println("Pacco creato: " + pacco.getPeso());
                     break;
                 case 1:
-                    pagamento pagamento = new pagamento("Mittente", "Destinatario", (random.nextInt(1000) + 1));
+                    Pagamento pagamento = new Pagamento("Mittente", "Destinatario", (random.nextInt(1000) + 1));
                     Nodo nodoPagamento = new Nodo<>(pagamento.getPeso());
                     queue.enqueue(nodoPagamento);
                     System.out.println("Pagamento creato: " + pagamento.getPeso());
