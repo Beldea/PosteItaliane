@@ -8,7 +8,7 @@ public class Nodo<T> {
         this.peso = peso;
         this.next = null;
         this.prev = null;
-        this.timestamp = 0;
+        this.timestamp = System.currentTimeMillis();
     }
 
     public T getPeso() {
@@ -39,8 +39,8 @@ public class Nodo<T> {
         return timestamp;
     }
 
-    public void setTimestamp(long timestamp) {
-        this.timestamp = timestamp;
+    public void setTimestamp() {
+        this.timestamp = System.currentTimeMillis();
     }
 
 }

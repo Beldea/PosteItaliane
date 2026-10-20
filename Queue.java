@@ -33,29 +33,32 @@ public class Queue<T> {
         this.peso = peso;
     }
     
-    public void enqueue(Nodo<T> Nodo) {
-        Nodo<T> nuovo = new Nodo<T>(Nodo.getPeso());
-
-        if (tail == null) {
-            head = nuovo;
-            tail = nuovo;
-        } else {
-            nuovo.setPrev(tail);
-            tail.setNext(nuovo);
-            tail = nuovo;
-        }
+public void enqueue(Nodo<T> nodo) {
+    if (tail == null) {
+        head = nodo;
+        tail = nodo;
+    } else {
+        nodo.setPrev(tail);
+        tail.setNext(nodo);
+        tail = nodo;
     }
+}
 
     public T deQueue() {
-
     if (head == null) {
         return null;
     }
 
-    T value = head.getPeso();
-    int peso = (Integer) value;
+    Nodo<T> nodo = head;
+    T value = nodo.getPeso();
+
+    long tempoDiAttesa =
+        System.currentTimeMillis() - nodo.getTimestamp();
+    System.out.println("Cliente " + nodo.getPeso() + " servito");
+    System.out.println("Tempo di attesa: " + tempoDiAttesa / 1000.0 + " secondi");
 
     head = head.getNext();
+
 
     if (head == null) {
         tail = null;
@@ -64,16 +67,11 @@ public class Queue<T> {
     }
 
     try {
-        Thread.sleep(peso);
+        Thread.sleep((Integer) value);
     } catch (InterruptedException ex) {
         Thread.currentThread().interrupt();
         return null;
     }
-
-    System.out.println("Cliente: " + value + " servito");
-    System.out.println("Clienti rimasti in coda: " + this.toString());
-
-
     return value;
 }
     @Override 

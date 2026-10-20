@@ -35,8 +35,6 @@ public class finanziamento {
         return peso;
     }
 
-
-
     
 
 }
