@@ -1,4 +1,6 @@
+
 public class finanziamento {
+
     private int importo;
     private int durata;
     private int peso;
@@ -6,7 +8,7 @@ public class finanziamento {
     public finanziamento(int importo, int durata) {
         this.importo = importo;
         this.durata = durata;
-        this.peso = importo / durata;
+        aggiornaPeso();
     }
 
     public int getImporto() {
@@ -15,6 +17,7 @@ public class finanziamento {
 
     public void setImporto(int importo) {
         this.importo = importo;
+        aggiornaPeso();
     }
 
     public int getDurata() {
@@ -23,18 +26,16 @@ public class finanziamento {
 
     public void setDurata(int durata) {
         this.durata = durata;
+        aggiornaPeso();
     }
 
-    public int setPeso() {
-        this.peso = this.importo / this.durata;
-        return peso;
+    private void aggiornaPeso() {
+        if (durata != 0) {
+            peso = importo / durata;
+        }
     }
 
     public int getPeso() {
-        setPeso();
         return peso;
     }
-
-    
-
 }

@@ -1,4 +1,6 @@
+
 public class Nodo<T> {
+
     private T peso;
     private Nodo<T> next;
     private Nodo<T> prev;
@@ -27,14 +29,14 @@ public class Nodo<T> {
         this.next = next;
     }
 
+    public Nodo<T> getPrev() {
+        return prev;
+    }
+
     public void setPrev(Nodo<T> prev) {
         this.prev = prev;
     }
 
-    public Nodo<T> getPrev() {
-        return prev;
-    }
-    
     public long getTimestamp() {
         return timestamp;
     }
@@ -42,5 +44,4 @@ public class Nodo<T> {
     public void setTimestamp() {
         this.timestamp = System.currentTimeMillis();
     }
-
 }

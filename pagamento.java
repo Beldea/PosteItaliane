@@ -1,4 +1,6 @@
+
 public class Pagamento {
+
     private String mittente;
     private String destinatario;
     private int importo;
@@ -33,6 +35,7 @@ public class Pagamento {
 
     public void setImporto(int importo) {
         this.importo = importo;
+        this.peso = importo * 3;
     }
 
     public int getPeso() {

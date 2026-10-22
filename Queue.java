@@ -1,89 +1,90 @@
+
 public class Queue<T> {
-    
+
     private Nodo<T> head;
     private Nodo<T> tail;
-    private int peso;
 
     public Queue() {
         head = null;
         tail = null;
-        peso = 0;
-    }
-    public Nodo<T> getHead() {
-        return head;
     }
 
-    public void setHead(Nodo<T> head) {
-        this.head = head;
-    }
-
-    public Nodo<T> getTail() {
-        return tail;
-    }
-
-    public void setTail(Nodo<T> tail) {
-        this.tail = tail;
-    }
-
-    public int getPeso() {
-        return peso;
-    }
-
-    public void setPeso(int peso) {
-        this.peso = peso;
-    }
-    
-public void enqueue(Nodo<T> nodo) {
-    if (tail == null) {
-        head = nodo;
-        tail = nodo;
-    } else {
+    public void enqueue(Nodo<T> nodo) {
+        nodo.setNext(null);
         nodo.setPrev(tail);
-        tail.setNext(nodo);
-        tail = nodo;
+
+        if (tail == null) {
+            head = nodo;
+            tail = nodo;
+        } else {
+            tail.setNext(nodo);
+            tail = nodo;
+        }
+
+        System.out.println("Cliente aggiunto: " + nodo.getPeso());
+        stampaLista();
     }
-}
 
     public T deQueue() {
-    if (head == null) {
-        return null;
-    }
-
-    Nodo<T> nodo = head;
-    T value = nodo.getPeso();
-
-    long tempoDiAttesa =
-        System.currentTimeMillis() - nodo.getTimestamp();
-    System.out.println("Cliente " + nodo.getPeso() + " servito");
-    System.out.println("Tempo di attesa: " + tempoDiAttesa / 1000.0 + " secondi");
-
-    head = head.getNext();
-
-
-    if (head == null) {
-        tail = null;
-    } else {
-        head.setPrev(null);
-    }
-
-    try {
-        Thread.sleep((Integer) value);
-    } catch (InterruptedException ex) {
-        Thread.currentThread().interrupt();
-        return null;
-    }
-    return value;
-}
-    @Override 
-    public String toString() {
-        String result = "";
-        Nodo<T> current = head;
-        while (current != null) {
-            result += current.getPeso() + ", ";
-            current = current.getNext();
+        if (head == null) {
+            return null;
         }
-        return result;
-    };
 
+        Nodo<T> nodo = head;
+        T valore = nodo.getPeso();
 
+        long attesa = System.currentTimeMillis()- nodo.getTimestamp();
+
+        head = head.getNext();
+
+        if (head == null) {
+            tail = null;
+        } else {
+            head.setPrev(null);
+        }
+
+        System.out.println("Cliente rimosso dalla coda: " + valore);
+
+        System.out.println("Tempo di attesa:"+ attesa / 1000.0 + " secondi");
+        stampaLista();
+        return valore;
+    }
+
+    public void stampaLista() {
+        String lista = "";
+        Nodo<T> corrente = head;
+
+        while (corrente != null) {
+            lista += corrente.getPeso();
+
+            if (corrente.getNext() != null) {
+                lista += " , ";
+            }
+
+            corrente = corrente.getNext();
+        }
+
+        if (lista.length() == 0) {
+            lista += "(nessun cliente in attesa)";
+        }
+
+        System.out.println("Lista completa clienti in attesa: " + lista);
+    }
+
+    @Override
+    public String toString() {
+        String risultato = "";
+        Nodo<T> corrente = head;
+
+        while (corrente != null) {
+            risultato += corrente.getPeso() + ", ";
+            if (corrente.getNext() != null) {
+                risultato += ", ";
+            }
+
+            corrente = corrente.getNext();
+        }
+
+        return risultato;
+    }
 }

@@ -1,4 +1,6 @@
+
 public class Pacco {
+
     private String nomePacco;
     private String mittente;
     private String destinatario;
@@ -7,10 +9,7 @@ public class Pacco {
     private int peso;
 
     public Pacco(int distanza, int pesoPacco) {
-        this.destinatario = destinatario;
         this.distanza = distanza;
-        this.mittente = mittente;
-        this.nomePacco = nomePacco;
         this.pesoPacco = pesoPacco;
         this.peso = pesoPacco * distanza;
     }
@@ -41,6 +40,11 @@ public class Pacco {
 
     public void setDistanza(int distanza) {
         this.distanza = distanza;
+        aggiornaPeso();
+    }
+
+    public int getDistanza() {
+        return distanza;
     }
 
     public int getPesoPacco() {
@@ -49,16 +53,14 @@ public class Pacco {
 
     public void setPesoPacco(int pesoPacco) {
         this.pesoPacco = pesoPacco;
+        aggiornaPeso();
     }
 
-    public int getDistanza() {
-        return distanza;
+    private void aggiornaPeso() {
+        this.peso = pesoPacco * distanza;
     }
 
     public int getPeso() {
         return peso;
     }
-
-
-
 }
