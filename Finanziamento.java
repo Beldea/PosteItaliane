@@ -1,5 +1,5 @@
 
-public class finanziamento {
+public class Finanziamento {
 
     private int importo;
     private int durata;
