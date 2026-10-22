@@ -1,4 +1,4 @@
-public class Banco extends Thread {
+public class Banco extends Thread  {
 
     private Queue<Cliente> biglietteriaQueue;
     private String bancoName;

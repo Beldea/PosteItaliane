@@ -9,7 +9,7 @@ public class Queue<T> {
         tail = null;
     }
 
-    public void enqueue(Nodo<T> nodo) {
+    public synchronized void enqueue(Nodo<T> nodo) {
         nodo.setNext(null);
         nodo.setPrev(tail);
 
@@ -25,7 +25,7 @@ public class Queue<T> {
         stampaLista();
     }
 
-    public T deQueue() {
+    public synchronized T deQueue() {
         if (head == null) {
             return null;
         }

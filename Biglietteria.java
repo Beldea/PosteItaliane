@@ -6,11 +6,11 @@ public class Biglietteria extends Thread {
     private Random random = new Random();
     private Queue<Cliente> queue;
 
-    public Biglietteria(Queue<Cliente> queue) {
+    public  Biglietteria(Queue<Cliente> queue) {
         this.queue = queue;
     }
 
-    public void creaCliente() {
+    public  void creaCliente() {
         int tipo = random.nextInt(3);
         Cliente cliente;
 
