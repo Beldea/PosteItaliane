@@ -5,7 +5,7 @@ public class Finanziamento {
     private int durata;
     private int peso;
 
-    public finanziamento(int importo, int durata) {
+    public Finanziamento(int importo, int durata) {
         this.importo = importo;
         this.durata = durata;
         aggiornaPeso();
@@ -30,9 +30,7 @@ public class Finanziamento {
     }
 
     private void aggiornaPeso() {
-        if (durata != 0) {
-            peso = importo / durata;
-        }
+        peso = importo / durata;
     }
 
     public int getPeso() {

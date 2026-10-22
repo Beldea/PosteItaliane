@@ -26,7 +26,7 @@ public class Biglietteria extends Thread {
                 break;
 
             default:
-                finanziamento finanziamento = new finanziamento(random.nextInt(49000) + 1000,random.nextInt(8) + 4);
+                Finanziamento finanziamento = new Finanziamento(random.nextInt(49000) + 1000,random.nextInt(8) + 4);
                 cliente = new Cliente("Finanziamento",finanziamento.getPeso());
                 break;
         }
