@@ -45,7 +45,7 @@ public class Queue<T> {
 
         System.out.println("Cliente rimosso dalla coda: " + valore);
 
-        System.out.println("Tempo di attesa:"+ attesa / 1000.0 + " secondi");
+        System.out.println("Tempo di attesa: " + attesa / 1000.0 + " secondi");
         stampaLista();
         return valore;
     }
